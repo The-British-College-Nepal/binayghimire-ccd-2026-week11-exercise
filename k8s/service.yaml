@@ -1,0 +1,13 @@
+# TODO (Step 2): Expose port 80 -> targetPort 8000 for selector app: ccd-cloud-app
+apiVersion: v1
+kind: Service
+metadata:
+  name: ccd-cloud-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: change-me
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Cloud credentials
+.aws/
+.kube/
+.env
+*.pem
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

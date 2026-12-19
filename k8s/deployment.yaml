@@ -1,0 +1,26 @@
+# TODO (Step 2): Complete the Kubernetes Deployment manifest:
+# - metadata.name: ccd-cloud-deployment
+# - spec.replicas: 3
+# - container image: <YOUR_DOCKERHUB_USERNAME>/ccd-k8s-app:v1 (or ccd-k8s-app:test for minikube)
+# - containerPort: 8000
+# - resources.requests & resources.limits
+# - livenessProbe & readinessProbe on HTTP GET /health port 8000
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ccd-cloud-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ccd-cloud-app
+  template:
+    metadata:
+      labels:
+        app: ccd-cloud-app
+    spec:
+      containers:
+        - name: ccd-cloud-app
+          image: nginx:alpine
+          ports:
+            - containerPort: 8000

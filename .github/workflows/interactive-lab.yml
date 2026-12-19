@@ -1,0 +1,36 @@
+name: "CCD Week 11: Docker & Kubernetes (CaaS)"
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grade_and_advance:
+    if: ${{ !github.event.repository.is_template }}
+    name: "Validate Docker & K8s Manifests"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Run Evaluator & Step Tracker
+        run: |
+          chmod +x .github/scripts/check_progress.sh
+          ./.github/scripts/check_progress.sh
